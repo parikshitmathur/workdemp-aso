@@ -1,0 +1,1409 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="bakery_MasterPage" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<!DOCTYPE html>
+<html>
+<head id="Head1" runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title><asp:Literal ID="litPageTitle" runat="server">BakeLab | Best Online Bakery in Bhilwara</asp:Literal></title>
+    <meta name="description" content="Order fresh cakes, pastries and bakery items online in Bhilwara. 45-minute delivery from BakeLab - your premium bakery marketplace." />
+    <meta name="keywords" content="bakery bhilwara, online cake delivery, fresh cakes, BakeLab, Parikshit Mathur" />
+    <meta name="author" content="Parikshit Mathur" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BakeLab - Freshness Delivered in 45 Mins" />
+    <meta property="og:description" content="Bhilwara's premium bakery marketplace. Order now for the best cakes in town." />
+    <meta property="og:image" content="https://yourdomain.com/images/og-banner.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BakeLab | Premium Bakery" />
+    <meta name="twitter:image" content="https://yourdomain.com/images/twitter-card.jpg" />
+
+    <link rel="canonical" href='<%= Request.Url.AbsoluteUri.Split('?')[0] %>' />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ============================
+           AUTOCOMPLETE (AjaxToolkit)
+        ============================ */
+        .AutoComplite {
+            width: 100%;
+            background-color: white;
+            margin: 0;
+            padding: 0;
+            color: #A4A4A4;
+            z-index: 10000;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            border: 1px solid #eee;
+        }
+        .AutoCompliteItem {
+            font-size: 13px;
+            height: 36px;
+            background-color: white;
+            width: 100%;
+            overflow: hidden;
+            color: #333;
+            padding: 8px 14px;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .AutoCompliteItem:hover { background: #fff5f7; color: #ff4d6d; }
+        .AutoCompliteSelectedItem {
+            font-size: 13px;
+            height: 36px;
+            color: #ff4d6d;
+            font-weight: 700;
+            background-color: #fff5f7;
+            width: 100%;
+            overflow: hidden;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+        }
+        .td-img img {
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 8px !important;
+            object-fit: cover !important;
+        }
+
+        /* ============================
+           CSS VARIABLES - LIGHT & DARK
+        ============================ */
+        :root {
+            --primary-brown: #5d4037;
+            --soft-cream: #fff9f5;
+            --p-red: #ff4d6d;
+            --event-royal: #1a237e;
+            --dark-footer: #111111;
+
+            --bg-main: #f7f7f8;
+            --bg-nav: rgba(255,255,255,0.96);
+            --bg-card: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #888;
+            --border-color: rgba(0,0,0,0.07);
+            --input-bg: #f2f3f5;
+            --input-border: #e8e8e8;
+            --shadow-nav: 0 2px 16px rgba(0,0,0,0.06);
+            --dropdown-bg: #fff;
+            --footer-text: #999;
+            --skeleton-base: #ebebeb;
+            --skeleton-shine: #f7f7f7;
+            --theme-panel-bg: rgba(255,255,255,0.99);
+            --theme-panel-border: rgba(0,0,0,0.07);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0d0d0d;
+            --bg-nav: rgba(16,16,16,0.95);
+            --bg-card: #181818;
+            --text-main: #efefef;
+            --text-muted: #777;
+            --border-color: rgba(255,255,255,0.06);
+            --input-bg: #1c1c1c;
+            --input-border: #2a2a2a;
+            --shadow-nav: 0 2px 20px rgba(0,0,0,0.5);
+            --dropdown-bg: #1a1a1a;
+            --footer-text: #555;
+            --skeleton-base: #1c1c1c;
+            --skeleton-shine: #242424;
+            --theme-panel-bg: rgba(18,18,18,0.99);
+            --theme-panel-border: rgba(255,255,255,0.06);
+        }
+
+        /* ============================
+           BASE
+        ============================ */
+        *, *::before, *::after {
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* ============================
+           DESKTOP NAV
+        ============================ */
+        .pc-nav {
+            background: var(--bg-nav);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            padding: 0 5%;
+            height: 62px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-nav);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+        .pc-nav-inner {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-brown);
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            letter-spacing: -0.5px;
+        }
+        [data-theme="dark"] .logo { color: #e0c9b8; }
+        .logo span { color: var(--p-red); }
+
+        /* Location pill */
+        .loc-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            flex-shrink: 0;
+            transition: 0.2s;
+            max-width: 130px;
+        }
+        .loc-pill:hover { border-color: var(--p-red); background: rgba(255,77,109,0.04); }
+        .loc-text {
+            max-width: 90px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--text-main);
+        }
+        .loc-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Search */
+        .search-wrap {
+            flex: 1;
+            max-width: 420px;
+            position: relative;
+        }
+        .binput {
+            width: 100%;
+            padding: 0 42px 0 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 13.5px;
+            height: 40px;
+            font-family: inherit;
+            outline: none;
+            transition: 0.25s;
+        }
+        .binput::placeholder { color: var(--text-muted); }
+        .binput:focus {
+            border-color: var(--p-red);
+            background: var(--bg-card);
+            box-shadow: 0 0 0 3px rgba(255,77,109,0.1);
+        }
+        .mic-btn {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 14px;
+            z-index: 5;
+            transition: 0.3s;
+        }
+        .mic-btn:hover { color: var(--p-red); }
+        .mic-active { color: var(--p-red) !important; animation: pulse 1.2s infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+        /* Suggestion Box */
+        .suggestion-box {
+            position: absolute;
+            top: 46px;
+            left: 0;
+            width: 100%;
+            background: var(--dropdown-bg);
+            border-radius: 14px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            border: 1px solid var(--border-color);
+            display: none;
+            z-index: 9999;
+            max-height: 380px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        [data-theme="dark"] .suggestion-box { box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+        .suggestion-box::-webkit-scrollbar { width: 4px; }
+        .suggestion-box::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+        .suggestion-item {
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: 0.15s;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .suggestion-item:last-child { border-bottom: none; }
+        .suggestion-item:first-child { border-radius: 14px 14px 0 0; }
+        .suggestion-item:last-child { border-radius: 0 0 14px 14px; }
+        .suggestion-item:hover { background: rgba(255,77,109,0.05); }
+        .suggestion-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow: hidden;
+        }
+        .suggestion-info div {
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Nav right actions */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        .nav-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--text-muted);
+            position: relative;
+            background: transparent;
+        }
+        .nav-icon-btn:hover { background: var(--input-bg); color: var(--text-main); }
+        .nav-icon-btn i { font-size: 17px; }
+
+        /* Badge */
+        .badge-premium {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            background: var(--p-red);
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+            min-width: 17px;
+            height: 17px;
+            border-radius: 10px;
+            border: 2px solid var(--bg-nav);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3px;
+            pointer-events: none;
+        }
+
+        /* Plan Event btn */
+        .btn-event {
+            background: var(--event-royal);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+        .btn-event:hover { background: #283593; color: white; text-decoration: none; transform: translateY(-1px); }
+
+        /* Theme toggle */
+        .theme-toggle-btn {
+            width: 38px;
+            height: 38px;
+            background: var(--input-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            color: var(--text-main);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .theme-toggle-btn:hover { background: var(--p-red); color: white; border-color: var(--p-red); }
+
+        /* User avatar & dropdown */
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--primary-brown), #8d6e63);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            flex-shrink: 0;
+            border: 2px solid var(--bg-nav);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .account-dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            background: var(--dropdown-bg);
+            min-width: 210px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+            border-radius: 16px;
+            padding: 6px 0;
+            z-index: 1100;
+            border: 1px solid var(--border-color);
+            animation: fadeInDown 0.18s ease;
+        }
+        [data-theme="dark"] .dropdown-content { box-shadow: 0 12px 40px rgba(0,0,0,0.55); }
+        .account-dropdown:hover .dropdown-content { display: block; }
+        @keyframes fadeInDown { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+        .dropdown-header-box {
+            padding: 12px 16px;
+            background: var(--input-bg) !important;
+            border-radius: 16px 16px 0 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 4px;
+        }
+        .dropdown-content a {
+            color: var(--text-main);
+            padding: 9px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+            transition: 0.15s;
+        }
+        .dropdown-content a:hover { background: rgba(255,77,109,0.06); color: var(--p-red); }
+        .dropdown-content a i { width: 16px; text-align: center; font-size: 13px; }
+        .dropdown-content hr { border-color: var(--border-color); margin: 4px 0; }
+
+        /* ============================
+           MOBILE HEADER
+        ============================ */
+        .mobile-header {
+            display: none;
+            background: var(--bg-nav);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .m-header-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .m-logo {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-brown);
+            flex-shrink: 0;
+            cursor: pointer;
+            letter-spacing: -0.5px;
+        }
+        [data-theme="dark"] .m-logo { color: #e0c9b8; }
+        .m-logo span { color: var(--p-red); }
+        .m-search-wrapper {
+            flex-grow: 1;
+            position: relative;
+        }
+        .m-search-input {
+            width: 100%;
+            height: 37px;
+            background: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            border-radius: 10px;
+            padding: 0 36px 0 13px;
+            font-size: 13px;
+            color: var(--text-main);
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+        .m-search-input:focus { border-color: var(--p-red); background: var(--bg-card); }
+        .m-search-input::placeholder { color: var(--text-muted); }
+        .m-loc-box {
+            flex-shrink: 0;
+            background: rgba(255,77,109,0.08);
+            padding: 6px 9px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            max-width: 80px;
+            cursor: pointer;
+            border: 1px solid rgba(255,77,109,0.15);
+        }
+        .m-loc-text {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--p-red);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ============================
+           SKELETON LOADER
+        ============================ */
+        .skeleton {
+            background: var(--skeleton-base);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .skeleton::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; right: -100%; height: 100%;
+            background: linear-gradient(90deg, transparent 0%, var(--skeleton-shine) 40%, var(--skeleton-shine) 60%, transparent 100%);
+            animation: shimmer 1.6s infinite;
+        }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .skeleton-card { background: var(--bg-card); border-radius: 18px; padding: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); margin-bottom: 20px; }
+        .skeleton-img { height: 160px; border-radius: 12px; margin-bottom: 12px; }
+        .skeleton-title { height: 15px; width: 70%; margin-bottom: 8px; border-radius: 6px; }
+        .skeleton-subtitle { height: 12px; width: 50%; margin-bottom: 8px; border-radius: 6px; }
+        .skeleton-badge { height: 22px; width: 30%; border-radius: 20px; display: inline-block; }
+        .skeleton-price { height: 18px; width: 25%; border-radius: 6px; float: right; }
+        .skeleton-nav { display: flex; align-items: center; gap: 15px; padding: 10px 5%; }
+        .skeleton-logo { height: 28px; width: 90px; border-radius: 8px; }
+        .skeleton-search { height: 38px; flex: 1; max-width: 400px; border-radius: 12px; }
+        .skeleton-btn { height: 34px; width: 100px; border-radius: 10px; }
+        .skeleton-circle { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; }
+        .skeleton-page { padding: 25px 5%; }
+        .skeleton-banner { height: 280px; border-radius: 20px; margin-bottom: 28px; }
+        .skeleton-section-title { height: 26px; width: 180px; border-radius: 8px; margin-bottom: 18px; }
+        .skeleton-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+        @media(max-width:768px) { .skeleton-row { grid-template-columns: repeat(2,1fr); } }
+        @media(max-width:480px) { .skeleton-row { grid-template-columns: 1fr; } }
+
+        /* ============================
+           THEME PANEL
+        ============================ */
+        .theme-panel-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2999;
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(3px);
+        }
+        .theme-panel-overlay.visible { display: block; }
+        .theme-panel {
+            position: fixed;
+            right: 18px;
+            bottom: 88px;
+            width: 256px;
+            background: var(--theme-panel-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--theme-panel-border);
+            border-radius: 20px;
+            padding: 18px;
+            z-index: 3000;
+            box-shadow: 0 16px 50px rgba(0,0,0,0.18);
+            transform: translateY(16px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease;
+            pointer-events: none;
+        }
+        [data-theme="dark"] .theme-panel { box-shadow: 0 16px 50px rgba(0,0,0,0.6); }
+        .theme-panel.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: all; }
+        .theme-panel-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-muted); margin-bottom: 14px; }
+        .theme-option {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid transparent;
+            margin-bottom: 6px;
+        }
+        .theme-option:hover { background: var(--input-bg); }
+        .theme-option.selected { border-color: var(--p-red); background: rgba(255,77,109,0.06); }
+        .theme-option-icon {
+            width: 34px; height: 34px; border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; flex-shrink: 0;
+        }
+        .theme-light-icon { background: linear-gradient(135deg, #fff9f5, #ffe8d6); color: #ff7043; }
+        .theme-dark-icon { background: linear-gradient(135deg, #1a1a2e, #16213e); color: #7986cb; }
+        .theme-auto-icon { background: linear-gradient(135deg, #e3f2fd, #e8f5e9); color: #26a69a; }
+        .theme-option-label { font-weight: 700; font-size: 13px; color: var(--text-main); }
+        .theme-option-sub { font-size: 10.5px; color: var(--text-muted); }
+        .theme-check { margin-left: auto; color: var(--p-red); font-size: 13px; opacity: 0; transition: 0.2s; }
+        .theme-option.selected .theme-check { opacity: 1; }
+        .theme-panel-divider { border: none; border-top: 1px solid var(--border-color); margin: 12px 0; }
+        .theme-panel-label { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 9px; text-transform: uppercase; letter-spacing: 0.6px; }
+        .accent-swatches { display: flex; gap: 7px; flex-wrap: wrap; }
+        .accent-swatch {
+            width: 26px; height: 26px; border-radius: 50%;
+            cursor: pointer; border: 2.5px solid transparent;
+            transition: 0.2s; position: relative;
+        }
+        .accent-swatch:hover { transform: scale(1.18); }
+        .accent-swatch.active { border-color: rgba(0,0,0,0.25); }
+        .accent-swatch.active::after {
+            content: '✓';
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 12px; font-weight: 900;
+        }
+
+        /* FAB theme button (mobile only) */
+        .theme-fab {
+            display: none;
+            position: fixed;
+            right: 18px;
+            bottom: 92px;
+            z-index: 1999;
+            width: 44px; height: 44px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: 50%;
+            align-items: center; justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+            color: var(--text-main);
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        .theme-fab:hover { background: var(--p-red); color: white; }
+        @media(max-width:991px) { .theme-fab { display: flex; } }
+
+        /* ============================
+           FOOTER
+        ============================ */
+        .bake-footer {
+            background: var(--dark-footer);
+            color: #fff;
+            position: relative;
+            padding-top: 75px;
+            margin-top: 60px;
+        }
+        .footer-wave { position: absolute; top: -1px; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+        .footer-wave svg { display: block; width: calc(100% + 1.3px); height: 55px; }
+        .footer-wave .shape-fill { fill: var(--bg-main); }
+        .footer-logo { font-weight: 800; font-size: 1.7rem; margin-bottom: 12px; }
+        .footer-logo span { color: var(--p-red); }
+        .footer-list { list-style: none; padding: 0; margin: 0; }
+        .footer-list li { margin-bottom: 9px; }
+        .footer-list li a {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: 0.25s;
+            font-size: 13.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-list li a:hover { color: var(--p-red); padding-left: 4px; }
+        .social-links { display: flex; gap: 10px; margin-top: 14px; }
+        .s-btn {
+            width: 36px; height: 36px;
+            background: rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            color: #ccc;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .s-btn:hover { background: var(--p-red); transform: translateY(-4px); color: #fff; text-decoration: none; }
+        .footer-hr { border-top: 1px solid rgba(255,255,255,0.06); margin: 22px 0; }
+        @media(max-width:768px) {
+            .bake-footer { padding-bottom: 96px; text-align: center; }
+            .social-links { justify-content: center; }
+        }
+
+        /* ============================
+           MOBILE BOTTOM NAV
+        ============================ */
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 14px; left: 14px; right: 14px;
+            background: #111;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 62px;
+            border-radius: 20px;
+            z-index: 2000;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .m-nav-item {
+            color: #666;
+            text-align: center;
+            text-decoration: none !important;
+            font-size: 10px;
+            flex: 1;
+            position: relative;
+            transition: 0.25s;
+            padding: 4px 0;
+        }
+        .m-nav-item i { font-size: 18px; display: block; margin-bottom: 2px; }
+        .m-nav-item.active { color: #fff; }
+        .m-nav-item.active i { color: var(--p-red); }
+        .m-event-center {
+            background: linear-gradient(135deg, var(--event-royal), #3949ab) !important;
+            color: white !important;
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            margin-top: -30px;
+            border: 4px solid var(--bg-main) !important;
+            box-shadow: 0 4px 16px rgba(26,35,126,0.4);
+        }
+        .m-event-center i { color: white !important; }
+
+        /* ============================
+           LOCATION MODAL
+        ============================ */
+        .loc-option {
+            display: flex;
+            align-items: center;
+            padding: 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            gap: 12px;
+        }
+        .loc-option:hover { border-color: var(--p-red); background: rgba(255,77,109,0.03); }
+
+        /* ============================
+           DARK MODE OVERRIDES
+        ============================ */
+        [data-theme="dark"] .modal-content { background: #181818 !important; color: var(--text-main); border: 1px solid rgba(255,255,255,0.06); }
+        [data-theme="dark"] .modal-body { background: #181818; }
+        [data-theme="dark"] .form-control { background: #1e1e1e !important; border-color: #2a2a2a !important; color: var(--text-main) !important; }
+        [data-theme="dark"] .badge-light { background: #222 !important; color: #aaa !important; }
+        [data-theme="dark"] .btn-dark { background: var(--p-red) !important; border-color: var(--p-red) !important; }
+        [data-theme="dark"] .text-dark { color: var(--text-main) !important; }
+        [data-theme="dark"] .bg-light { background: rgba(255,255,255,0.04) !important; }
+        [data-theme="dark"] .AutoComplite { background: #1a1a1a; border-color: #2a2a2a; }
+        [data-theme="dark"] .AutoCompliteItem { background: #1a1a1a; color: #ddd; border-color: #222; }
+        [data-theme="dark"] .AutoCompliteItem:hover { background: #222; }
+        [data-theme="dark"] .AutoCompliteSelectedItem { background: #222; color: var(--p-red); }
+
+
+
+        /* Mobile suggestion box fix */
+.m-search-wrapper {
+    flex-grow: 1;
+    position: relative;  /* already hai, confirm karo */
+}
+
+.m-search-wrapper .suggestion-box {
+    top: 40px;           /* mobile input height ke hisaab se */
+    left: 0;
+    right: 0;
+    width: 100%;
+    position: absolute;
+    z-index: 99999;      /* mobile nav se upar */
+}
+
+        /* ============================
+           PAGE TRANSITION
+        ============================ */
+        .page-transition { animation: pageIn 0.35s ease; }
+        @keyframes pageIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+
+        /* ============================
+           RESPONSIVE
+        ============================ */
+        @media(max-width:991px) {
+            .pc-nav { display: none !important; }
+            .mobile-header { display: block; }
+        }
+        @media(min-width:992px) {
+            .mobile-header { display: none !important; }
+            .mobile-bottom-nav { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePageMethods="true"></asp:ScriptManager>
+
+        <!-- ========================
+             SKELETON LOADER
+        ======================== -->
+        <div id="skeletonScreen" style="position:fixed;inset:0;background:var(--bg-main);z-index:9999;overflow:hidden;">
+            <!-- Desktop skeleton -->
+            <div class="skeleton-nav d-none d-lg-flex">
+                <div class="skeleton skeleton-logo"></div>
+                <div class="skeleton" style="height:34px;width:110px;border-radius:10px;"></div>
+                <div class="skeleton skeleton-search"></div>
+                <div class="skeleton skeleton-btn ml-auto"></div>
+                <div class="skeleton skeleton-circle"></div>
+                <div class="skeleton skeleton-circle"></div>
+                <div class="skeleton skeleton-circle"></div>
+            </div>
+            <!-- Mobile skeleton -->
+            <div class="d-lg-none p-3 d-flex align-items-center" style="gap:10px;border-bottom:1px solid var(--border-color);">
+                <div class="skeleton" style="height:26px;width:75px;border-radius:8px;"></div>
+                <div class="skeleton" style="height:34px;flex:1;border-radius:10px;"></div>
+                <div class="skeleton" style="height:30px;width:58px;border-radius:9px;"></div>
+            </div>
+            <!-- Page content skeleton -->
+            <div class="skeleton-page">
+                <div class="skeleton skeleton-banner"></div>
+                <div class="skeleton skeleton-section-title"></div>
+                <div class="skeleton-row">
+                    <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-subtitle"></div><div class="skeleton skeleton-badge"></div><div class="skeleton skeleton-price"></div></div>
+                    <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-subtitle"></div><div class="skeleton skeleton-badge"></div><div class="skeleton skeleton-price"></div></div>
+                    <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-subtitle"></div><div class="skeleton skeleton-badge"></div><div class="skeleton skeleton-price"></div></div>
+                    <div class="skeleton-card d-none d-md-block"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-subtitle"></div><div class="skeleton skeleton-badge"></div><div class="skeleton skeleton-price"></div></div>
+                </div>
+                <div class="skeleton skeleton-section-title" style="width:150px;"></div>
+                <div class="skeleton-row">
+                    <div class="skeleton-card"><div class="skeleton skeleton-img" style="height:110px;"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-subtitle"></div></div>
+                    <div class="skeleton-card"><div class="skeleton skeleton-img" style="height:110px;"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-subtitle"></div></div>
+                    <div class="skeleton-card"><div class="skeleton skeleton-img" style="height:110px;"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-subtitle"></div></div>
+                    <div class="skeleton-card d-none d-md-block"><div class="skeleton skeleton-img" style="height:110px;"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-subtitle"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================
+             DESKTOP NAV
+        ======================== -->
+        <header class="pc-nav">
+            <div class="pc-nav-inner">
+                <!-- Logo -->
+                <div class="logo" onclick="window.location.href='index.aspx'">Bake<span>Lab.</span></div>
+
+                <!-- Location -->
+                <div class="loc-pill" data-toggle="modal" data-target="#locModal">
+                    <i class="fas fa-location-dot" style="color:var(--p-red);font-size:12px;"></i>
+                    <div style="overflow:hidden;">
+                        <div class="loc-label">Deliver to</div>
+                        <div class="loc-text" id="displayLoc">Select Location</div>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="search-wrap">
+                    <asp:TextBox ID="searchInput" runat="server"
+                        CssClass="binput"
+                        placeholder="Search cakes, bakers, pastries..."
+                        autocomplete="off"
+                        onkeyup="handleSearch(this, 'suggestBox')">
+                    </asp:TextBox>
+                    <i class="fas fa-microphone mic-btn" id="micIcon"
+                       onclick="startVoiceSearch('searchInput','micIcon')"></i>
+                    <div id="suggestBox" class="suggestion-box"></div>
+                    <cc1:AutoCompleteExtender
+                        ID="AutoCompleteExtProduct"
+                        runat="server"
+                        ServicePath="~/sellproduct.asmx"
+                        ServiceMethod="Searchbyname"
+                        TargetControlID="searchInput"
+                        MinimumPrefixLength="1"
+                        CompletionInterval="100"
+                        EnableCaching="false"
+                        FirstRowSelected="true"
+                        CompletionListCssClass="AutoComplite"
+                        CompletionListItemCssClass="AutoCompliteItem"
+                        CompletionListHighlightedItemCssClass="AutoCompliteSelectedItem" />
+                </div>
+
+                <!-- Right actions -->
+                <div class="nav-actions">
+                    <!-- Plan Event -->
+                    <a href="organizercustom.aspx" class="btn-event">
+                        <i class="fas fa-wand-magic-sparkles" style="font-size:12px;"></i> Plan Event
+                    </a>
+
+                    <!-- Theme toggle -->
+                    <div class="theme-toggle-btn" onclick="toggleThemePanel()" title="Theme">
+                        <i class="fas fa-palette"></i>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="nav-icon-btn" onclick="window.location.href='chat.aspx'">
+                        <i class="fas fa-bell"></i>
+                        <asp:Label ID="lblNotifCount" runat="server" CssClass="badge-premium" Visible="false"></asp:Label>
+                    </div>
+
+                    <!-- Cart -->
+                    <div class="nav-icon-btn" onclick="window.location.href='cart.aspx'">
+                        <i class="fas fa-shopping-basket"></i>
+                        <asp:Label ID="lblCartCount" runat="server" CssClass="badge-premium" Text="0"></asp:Label>
+                    </div>
+
+                    <!-- User dropdown -->
+                    <div class="account-dropdown">
+                        <div class="user-avatar">
+                            <asp:Literal ID="litUserInitials" runat="server" Text="U"></asp:Literal>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="dropdown-header-box">
+                                <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px;">Welcome back,</div>
+                                <div style="font-weight:800;font-size:14px;color:var(--text-main);">
+                                    <asp:Literal ID="litFullName" runat="server" Text="Guest User"></asp:Literal>
+                                </div>
+                            </div>
+                            <a href="Profile.aspx"><i class="far fa-user"></i> My Profile</a>
+                            <a href="my-account.aspx"><i class="fas fa-shopping-bag"></i> My Orders</a>
+                            <a href="chat.aspx"><i class="fas fa-comment-dots"></i> My Chats</a>
+                            <hr />
+                            <asp:LinkButton ID="btnLogout" runat="server"
+                                CssClass="d-flex align-items-center gap-2 px-4 pb-2 text-danger font-weight-bold text-decoration-none"
+                                style="font-size:13px;font-weight:700;gap:10px;padding:9px 16px;display:flex;align-items:center;"
+                                OnClick="btnLogout_Click">
+                                <i class="fas fa-sign-out-alt" style="width:16px;text-align:center;"></i> Logout
+                            </asp:LinkButton>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+      <!-- ========================
+     MOBILE HEADER
+======================== -->
+<header class="mobile-header" style="overflow: visible !important;">
+    <div class="m-header-row" style="overflow: visible !important;">
+        <div class="m-logo" onclick="window.location.href='index.aspx'">Bake<span>Lab.</span></div>
+        
+        <div class="m-search-wrapper" style="position:relative; flex-grow:1; overflow:visible !important;">
+            <input type="text" id="searchInputMob" class="m-search-input"
+                   placeholder="Search cakes, bakers..."
+                   autocomplete="off"
+                   onkeyup="handleSearch(this,'suggestBoxMob')" />
+            <i class="fas fa-microphone mic-btn" id="micIconMob"
+               style="right:11px;"
+               onclick="startVoiceSearch('searchInputMob','micIconMob')"></i>
+            
+            <!-- Suggestion box BAHAR nikala — body ke andar absolute -->
+            <div id="suggestBoxMob" class="suggestion-box" 
+                 style="position:fixed; top:auto; left:14px; right:14px; 
+                        width:auto; z-index:99999; 
+                        margin-top:0;"></div>
+        </div>
+        
+        <div class="m-loc-box" data-toggle="modal" data-target="#locModal">
+            <i class="fas fa-location-dot" style="font-size:10px;color:var(--p-red);"></i>
+            <span class="m-loc-text" id="displayLocMob">Select</span>
+        </div>
+    </div>
+</header>
+
+        <!-- ========================
+             MAIN CONTENT
+        ======================== -->
+        <main style="min-height:80vh;" class="page-transition">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <!-- ========================
+             FOOTER
+        ======================== -->
+        <footer class="bake-footer">
+            <div class="footer-wave">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <h3 class="footer-logo">Bake<span>Lab.</span> 🍰</h3>
+                        <p class="small" style="line-height:1.85;color:var(--footer-text);">Bhilwara's premium bakery marketplace. Fresh bakes delivered to your doorstep within 45 minutes.</p>
+                        <div class="social-links">
+                            <a href="#" class="s-btn"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="s-btn"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="s-btn"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <h6 class="font-weight-bold text-white mb-3">Shop</h6>
+                        <ul class="footer-list">
+                            <li><a href="index.aspx">Cakes</a></li>
+                            <li><a href="chat.aspx">Bakers</a></li>
+                            <li><a href="cart.aspx">My Cart</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h6 class="font-weight-bold text-white mb-3">Support</h6>
+                        <ul class="footer-list">
+                            <li><a href="my-account.aspx">Track Order</a></li>
+                            <li><a href="privacy.aspx">Privacy Policy</a></li>
+                            <li><a href="complaint.aspx">Help Center</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h6 class="font-weight-bold text-white mb-3">Contact</h6>
+                        <p class="small" style="color:var(--footer-text);"><i class="fas fa-map-marker-alt text-danger mr-2"></i> Bhilwara, Rajasthan</p>
+                        <p class="small" style="color:var(--footer-text);"><i class="fas fa-phone-alt text-danger mr-2"></i> +91 96102 21917</p>
+                    </div>
+                </div>
+                <div class="footer-hr"></div>
+                <div class="text-center pb-4">
+                    <p class="small mb-0" style="color:var(--footer-text);">© 2026 BakeLab. Crafted with ❤️ by Parikshit Mathur.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ========================
+             MOBILE BOTTOM NAV
+        ======================== -->
+        <nav class="mobile-bottom-nav d-lg-none">
+            <a href="index.aspx" class="m-nav-item">
+                <i class="fas fa-home"></i><span>Home</span>
+            </a>
+            <a href="chat.aspx" class="m-nav-item">
+                <i class="fas fa-comment-dots"></i><span>Chats</span>
+                <asp:Label ID="lblNotifMob" runat="server" CssClass="badge-premium" Visible="false"></asp:Label>
+            </a>
+            <a href="organizercustom.aspx" class="m-nav-item m-event-center">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                <span style="font-size:8px;">Events</span>
+            </a>
+            <a href="Cart.aspx" class="m-nav-item">
+                <i class="fas fa-shopping-cart"></i><span>Cart</span>
+                <asp:Label ID="lblCartMob" runat="server" CssClass="badge-premium" Text="0"></asp:Label>
+            </a>
+            <a href="Profile.aspx" class="m-nav-item">
+                <i class="fas fa-user"></i><span>Profile</span>
+            </a>
+        </nav>
+
+        <!-- Theme FAB (mobile) -->
+        <div class="theme-fab" onclick="toggleThemePanel()" title="Theme">
+            <i class="fas fa-palette"></i>
+        </div>
+
+        <!-- Theme Panel Overlay -->
+        <div class="theme-panel-overlay" id="themePanelOverlay" onclick="closeThemePanel()"></div>
+
+        <!-- Theme Panel -->
+        <div class="theme-panel" id="themePanel">
+            <div class="theme-panel-title">🎨 Appearance</div>
+            <div class="theme-option" id="opt-light" onclick="setTheme('light')">
+                <div class="theme-option-icon theme-light-icon"><i class="fas fa-sun"></i></div>
+                <div><div class="theme-option-label">Light</div><div class="theme-option-sub">Bright & clean look</div></div>
+                <i class="fas fa-check theme-check"></i>
+            </div>
+            <div class="theme-option" id="opt-dark" onclick="setTheme('dark')">
+                <div class="theme-option-icon theme-dark-icon"><i class="fas fa-moon"></i></div>
+                <div><div class="theme-option-label">Dark</div><div class="theme-option-sub">Easy on the eyes</div></div>
+                <i class="fas fa-check theme-check"></i>
+            </div>
+            <div class="theme-option" id="opt-auto" onclick="setTheme('auto')">
+                <div class="theme-option-icon theme-auto-icon"><i class="fas fa-circle-half-stroke"></i></div>
+                <div><div class="theme-option-label">System Default</div><div class="theme-option-sub">Follows your device</div></div>
+                <i class="fas fa-check theme-check"></i>
+            </div>
+            <hr class="theme-panel-divider" />
+            <div class="theme-panel-label">Accent Color</div>
+            <div class="accent-swatches" id="accentSwatches">
+                <div class="accent-swatch active" style="background:#ff4d6d;" onclick="setAccent('#ff4d6d','#cc1a3a')" data-color="#ff4d6d"></div>
+                <div class="accent-swatch" style="background:#6c63ff;" onclick="setAccent('#6c63ff','#3d35c7')" data-color="#6c63ff"></div>
+                <div class="accent-swatch" style="background:#00b09b;" onclick="setAccent('#00b09b','#007a6b')" data-color="#00b09b"></div>
+                <div class="accent-swatch" style="background:#ff9800;" onclick="setAccent('#ff9800','#c56a00')" data-color="#ff9800"></div>
+                <div class="accent-swatch" style="background:#e91e63;" onclick="setAccent('#e91e63','#ad1457')" data-color="#e91e63"></div>
+                <div class="accent-swatch" style="background:#2196f3;" onclick="setAccent('#2196f3','#1565c0')" data-color="#2196f3"></div>
+            </div>
+        </div>
+
+        <!-- ========================
+             LOCATION MODAL
+        ======================== -->
+        <div class="modal fade" id="locModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content" style="border-radius:22px;background:var(--bg-card);border:1px solid var(--border-color);">
+                    <div class="modal-body p-4">
+                        <h5 class="font-weight-bold mb-1" style="font-size:17px;">Delivery Address</h5>
+                        <p class="text-muted small mb-4">Where should we deliver your order?</p>
+                        <div class="loc-option mb-3" onclick="getGPSLocation()">
+                            <i class="fas fa-location-crosshairs text-danger fa-lg"></i>
+                            <div>
+                                <strong class="d-block" style="font-size:14px;">Detect My Location</strong>
+                                <small class="text-muted">Using GPS for accuracy</small>
+                            </div>
+                        </div>
+                        <div class="text-center my-3">
+                            <span class="badge badge-light px-3 py-2" style="font-size:11px;letter-spacing:0.5px;">OR ENTER MANUALLY</span>
+                        </div>
+                        <input type="text" id="manualLoc" class="form-control mb-3"
+                               placeholder="e.g. Bhilwara, Rajasthan"
+                               style="border-radius:12px;padding:12px 16px;font-size:14px;" />
+                        <button type="button"
+                                class="btn btn-dark btn-block rounded-pill py-2 font-weight-bold"
+                                onclick="saveManualLoc()"
+                                style="font-size:14px;">
+                            <i class="fas fa-check mr-2"></i>Update Location
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+    <!-- ========================
+         SCRIPTS
+    ======================== -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Bakery",
+      "name": "BakeLab",
+      "image": "https://yourdomain.com/logo.png",
+      "@id": "https://yourdomain.com",
+      "url": "https://yourdomain.com",
+      "telephone": "+919610221917",
+      "priceRange": "₹",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bhilwara",
+        "addressLocality": "Bhilwara",
+        "postalCode": "311001",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 25.3463,
+        "longitude": 74.6385
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "09:00",
+        "closes": "23:00"
+      }
+    }
+    </script>
+
+    <script>
+        // ===========================
+        // SEARCH SUGGESTION FUNCTION
+        // ===========================
+        function handleSearch(input, targetId) {
+            var query = input.value.trim();
+            var box = document.getElementById(targetId);
+
+            var results = response.d;
+            box.innerHTML = '';
+
+            // ADD THIS LINE — mobile box ko position karo
+            if (targetId === 'suggestBoxMob') positionMobSuggestBox();
+
+
+
+            if (!box) return;
+
+            if (query.length < 2) {
+                box.style.display = 'none';
+                return;
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "sellproduct.asmx/Searchbyname",
+                data: JSON.stringify({ prefixText: query, count: 8 }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    var results = response.d;
+                    box.innerHTML = '';
+
+                    if (results && results.length > 0) {
+                        results.forEach(function (item) {
+                            var safeItem = item.replace(/'/g, "\\'");
+                            box.innerHTML +=
+                                '<div class="suggestion-item" onclick="goToSearch(\'' + safeItem + '\')">' +
+                                    '<div class="suggestion-info">' +
+                                        '<i class="fas fa-search" style="color:var(--text-muted);font-size:12px;flex-shrink:0;"></i>' +
+                                        '<div>' + item + '</div>' +
+                                    '</div>' +
+                                    '<i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:10px;flex-shrink:0;"></i>' +
+                                '</div>';
+                        });
+                        box.style.display = 'block';
+                    } else {
+                        box.innerHTML =
+                            '<div style="padding:16px;text-align:center;color:var(--text-muted);font-size:13px;">' +
+                                '<i class="fas fa-search-minus" style="margin-right:7px;"></i>Koi result nahi mila' +
+                            '</div>';
+                        box.style.display = 'block';
+                    }
+                },
+                error: function () {
+                    box.innerHTML =
+                        '<div style="padding:16px;text-align:center;color:#dc3545;font-size:13px;">' +
+                            '<i class="fas fa-exclamation-circle" style="margin-right:7px;"></i>Search error, dobara try karo' +
+                        '</div>';
+                    box.style.display = 'block';
+                }
+            });
+        }
+
+        // ===========================
+        // NAVIGATE TO SEARCH PAGE
+        // ===========================
+        function goToSearch(name) {
+            window.location.href = "Search.aspx?q=" + encodeURIComponent(name);
+        }
+
+        // ===========================
+        // GLOBAL EVENT LISTENERS
+        // ===========================
+        document.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && (e.target.id === 'searchInput' || e.target.id === 'searchInputMob')) {
+                e.preventDefault();
+                if (e.target.value.trim() !== "") {
+                    window.location.href = "Search.aspx?q=" + encodeURIComponent(e.target.value.trim());
+                }
+            }
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.search-wrap') && !e.target.closest('.m-search-wrapper')) {
+                document.querySelectorAll('.suggestion-box').forEach(function (b) {
+                    b.style.display = 'none';
+                });
+            }
+        });
+
+        document.querySelectorAll('.suggestion-box').forEach(function (box) {
+            box.addEventListener('click', function (e) { e.stopPropagation(); });
+        });
+
+        // ===========================
+        // THEME & ACCENT CONFIG
+        // ===========================
+        var THEME_KEY = 'bakelab_theme';
+        var ACCENT_KEY = 'bakelab_accent';
+        var themePanelOpen = false;
+
+        function getSystemTheme() {
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        function applyTheme(theme) {
+            var effective = (theme === 'auto') ? getSystemTheme() : theme;
+            document.documentElement.setAttribute('data-theme', effective);
+        }
+        function setTheme(theme) {
+            localStorage.setItem(THEME_KEY, theme);
+            applyTheme(theme);
+            updateThemeUI(theme);
+        }
+        function updateThemeUI(theme) {
+            document.querySelectorAll('.theme-option').forEach(function (el) { el.classList.remove('selected'); });
+            var opt = document.getElementById('opt-' + theme);
+            if (opt) opt.classList.add('selected');
+        }
+        function initTheme() {
+            var saved = localStorage.getItem(THEME_KEY) || 'auto';
+            applyTheme(saved);
+            updateThemeUI(saved);
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+            if ((localStorage.getItem(THEME_KEY) || 'auto') === 'auto') applyTheme('auto');
+        });
+        function setAccent(color, darker) {
+            document.documentElement.style.setProperty('--p-red', color);
+            localStorage.setItem(ACCENT_KEY, JSON.stringify({ color: color, darker: darker }));
+            document.querySelectorAll('.accent-swatch').forEach(function (el) {
+                el.classList.toggle('active', el.getAttribute('data-color') === color);
+            });
+        }
+        function initAccent() {
+            var saved = localStorage.getItem(ACCENT_KEY);
+            if (saved) {
+                try {
+                    var a = JSON.parse(saved);
+                    document.documentElement.style.setProperty('--p-red', a.color);
+                    document.querySelectorAll('.accent-swatch').forEach(function (el) {
+                        el.classList.toggle('active', el.getAttribute('data-color') === a.color);
+                    });
+                } catch (e) { }
+            }
+        }
+        function toggleThemePanel() {
+            themePanelOpen = !themePanelOpen;
+            var panel = document.getElementById('themePanel');
+            var overlay = document.getElementById('themePanelOverlay');
+            if (themePanelOpen) {
+                panel.classList.add('open');
+                overlay.classList.add('visible');
+            } else {
+                closeThemePanel();
+            }
+        }
+        function closeThemePanel() {
+            themePanelOpen = false;
+            document.getElementById('themePanel').classList.remove('open');
+            document.getElementById('themePanelOverlay').classList.remove('visible');
+        }
+        initTheme();
+        initAccent();
+
+        // ===========================
+        // LOCATION MANAGEMENT
+        // ===========================
+        function getGPSLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function () {
+                        document.getElementById('displayLoc').innerText = "Location Detected";
+                        document.getElementById('displayLocMob').innerText = "Detected";
+                        $('#locModal').modal('hide');
+                    },
+                    function () {
+                        alert("Location detect nahi hua. Manually enter karo.");
+                    }
+                );
+            } else {
+                alert("Ye browser geolocation support nahi karta.");
+            }
+        }
+        function saveManualLoc() {
+            var val = document.getElementById('manualLoc').value.trim();
+            if (val) {
+                document.getElementById('displayLoc').innerText = val;
+                document.getElementById('displayLocMob').innerText = val;
+                localStorage.setItem('bakelab_loc', val);
+                $('#locModal').modal('hide');
+            }
+        }
+        (function () {
+            var loc = localStorage.getItem('bakelab_loc');
+            if (loc) {
+                document.getElementById('displayLoc').innerText = loc;
+                document.getElementById('displayLocMob').innerText = loc;
+            }
+        })();
+
+        // ===========================
+        // VOICE SEARCH
+        // ===========================
+        function startVoiceSearch(inputId, iconId) {
+            var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Voice search is browser mein supported nahi hai.");
+                return;
+            }
+            var recognition = new SpeechRecognition();
+            var icon = document.getElementById(iconId);
+            recognition.lang = 'en-IN';
+            recognition.onstart = function () { icon.classList.add('mic-active'); };
+            recognition.onend = function () { icon.classList.remove('mic-active'); };
+            recognition.onresult = function (e) {
+                var text = e.results[0][0].transcript;
+                document.getElementById(inputId).value = text;
+                var targetBox = (inputId === 'searchInput') ? 'suggestBox' : 'suggestBoxMob';
+                handleSearch(document.getElementById(inputId), targetBox);
+            };
+            recognition.onerror = function () { icon.classList.remove('mic-active'); };
+            recognition.start();
+        }
+
+        // ===========================
+        // MOBILE NAV ACTIVE STATE
+        // ===========================
+        (function () {
+            var path = window.location.pathname.toLowerCase();
+            document.querySelectorAll('.m-nav-item').forEach(function (el) {
+                el.classList.remove('active');
+                var href = (el.getAttribute('href') || '').toLowerCase();
+                if (href && href !== '#' && path.includes(href.replace('.aspx', ''))) {
+                    el.classList.add('active');
+                }
+            });
+            // Default home active
+            if (path === '/' || path.includes('index')) {
+                var homeBtn = document.querySelector('.m-nav-item[href="index.aspx"]');
+                if (homeBtn) homeBtn.classList.add('active');
+            }
+        })();
+
+        // ===========================
+        // SKELETON LOADER
+        // ===========================
+        window.addEventListener('load', function () {
+            var sk = document.getElementById('skeletonScreen');
+            if (sk) {
+                sk.style.transition = 'opacity 0.4s ease';
+                sk.style.opacity = '0';
+                setTimeout(function () { sk.style.display = 'none'; }, 420);
+            }
+        });
+        setTimeout(function () {
+            var sk = document.getElementById('skeletonScreen');
+            if (sk && sk.style.display !== 'none') {
+                sk.style.opacity = '0';
+                setTimeout(function () { sk.style.display = 'none'; }, 420);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

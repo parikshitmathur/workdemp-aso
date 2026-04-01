@@ -1,0 +1,726 @@
+﻿/* ==========================================================================
+   1. CORE LAYOUT & VARIABLES
+   ========================================================================== */
+:root {
+    --sidebar-bg: #2c3e50;
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 80px;
+    --primary-color: #d63384; /* Archi Bakery Theme Pink */
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+#wrapper {
+    display: flex;
+    width: 100vw;
+    min-height: 100vh;
+    align-items: stretch;
+    transition: all var(--transition-speed) ease;
+}
+
+/* ==========================================================================
+   2. SIDEBAR STYLES (Smooth Push Effect)
+   ========================================================================== */
+#sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    color: #fff;
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    position: relative;
+}
+
+/* Collapsed State */
+#sidebar.active {
+    min-width: var(--sidebar-collapsed-width);
+    max-width: var(--sidebar-collapsed-width);
+}
+
+.sidebar-header {
+    padding: 20px;
+    background: #1a252f;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+}
+
+#sidebar ul li a {
+    padding: 15px 25px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+#sidebar ul li a i {
+    margin-right: 15px;
+    width: 20px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* Hover & Active Links */
+#sidebar ul li a:hover, 
+#sidebar ul li.active > a {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--primary-color);
+}
+
+/* Collapsed Text Hiding */
+#sidebar.active .sidebar-header span,
+#sidebar.active ul li a span {
+    display: none;
+}
+
+#sidebar.active ul li a i {
+    margin-right: 0;
+    width: 100%;
+}
+
+/* ==========================================================================
+   3. CONTENT AREA (The Moving Part)
+   ========================================================================== */
+#content {
+    flex: 1; /* Occupy remaining space */
+    width: 100%;
+    min-width: 0; /* Important: Prevents flex container from breaking */
+    transition: all var(--transition-speed) ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    padding: 15px 25px;
+    background: #fff;
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Dashboard Cards/Containers */
+.main-card {
+    background: #fff;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+/* Tablets & Mobile */
+@media (max-width: 992px) {
+    #sidebar {
+        margin-left: calc(-1 * var(--sidebar-width));
+    }
+    #sidebar.active {
+        margin-left: 0;
+        min-width: var(--sidebar-width);
+        max-width: var(--sidebar-width);
+    }
+    #sidebar.active ul li a span {
+        display: inline-block;
+    }
+    #sidebar.active ul li a i {
+        margin-right: 15px;
+        width: 20px;
+    }
+}
+
+
+
+
+
+#wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+    transition: all 0.3s;
+    margin: 0; /* Gap hatane ke liye */
+    padding: 0;
+}
+
+#sidebar {
+    min-width: 260px;
+    max-width: 260px;
+    background: #2c3e50;
+    transition: all 0.3s;
+}
+
+#sidebar.active {
+    min-width: 80px;
+    max-width: 80px;
+}
+
+#content {
+    flex: 1; /* Ye content ko bachi hui puri jagah dega, isse gap khatam ho jayega */
+    width: 100%;
+    transition: all 0.3s;
+    background: #f4f7f6;
+}
+
+.navbar {
+    margin: 0; /* Gap fix */
+    border-radius: 0;
+}
+
+/* Mobile Small Devices */
+@media (max-width: 576px) {
+    .navbar {
+        padding: 10px;
+    }
+    .loc-trigger {
+        margin-left: 5px !important;
+    }
+}
+
+/* Table Responsiveness Utility */
+.table-responsive-custom {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+    /* login - seller page*/
+    /* ===========================================
+       SELLER AUTH - FINAL PREMIUM CSS (FLEX SAFE)
+       Fix: Button click issue 100% solved
+       Responsive: Bootstrap 4 compatible
+       =========================================== */
+
+  /* ===========================================
+   SELLER AUTH - MAKEOVER PREMIUM CSS
+   =========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+body.sxa-body {
+    background: linear-gradient(135deg, #f6f8fd 0%, #f1f5f9 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main Container Card */
+.sxa-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: none;
+}
+
+/* Left Branding Side */
+.sxa-left {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #fff;
+    padding: 40px;
+}
+
+.sxa-left-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.sxa-left-text {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+.sxa-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sxa-bullet {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    background: rgba(255,255,255,0.1);
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.sxa-bullet i {
+    color: #60a5fa;
+}
+
+/* Right Forms Side */
+.sxa-right {
+    background: #ffffff;
+}
+
+/* Custom Tabs */
+.sxa-tabs {
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 14px;
+}
+
+.sxa-tab-btn {
+    border: none;
+    background: transparent;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #64748b;
+    transition: all 0.3s ease;
+    outline: none !important;
+}
+
+.sxa-tab-btn.active {
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.sxa-tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.sxa-tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form Inputs */
+.sxa-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+.sxa-input {
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+.sxa-input:focus {
+    background: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Buttons */
+.sxa-btn {
+    height: 50px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.sxa-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.sxa-link {
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.sxa-link:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.sxa-msg {
+    font-size: 14px;
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+    .sxa-left {
+        padding: 30px 20px;
+        text-align: center;
+    }
+    .sxa-bullet {
+        justify-content: center;
+    }
+    .sxa-right {
+        padding: 30px 20px !important;
+    }
+}
+/* SellerProfile.aspx page  */
+
+/* ===========================================
+   PREMIUM SELLER PROFILE WIZARD CSS
+   =========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body.spx-body {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    font-family: 'Inter', sans-serif;
+    color: #1e293b;
+}
+
+.spx-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px;
+    border: none;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+}
+
+/* Header */
+.spx-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.spx-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+.spx-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+.spx-idbox {
+    background: #0f172a;
+    padding: 10px 20px;
+    border-radius: 12px;
+    text-align: right;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.2);
+}
+
+.spx-idlabel {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.spx-id {
+    display: block;
+    font-size: 18px;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+/* Step Indicator (The 1, 2, 3, 4 Buttons on top) */
+.spx-wizard-header {
+    display: flex;
+    justify-content: space-between;
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 10px;
+    position: relative;
+}
+
+.step-indicator {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #94a3b8;
+    padding: 10px 0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.step-indicator.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.step-indicator.completed {
+    color: #10b981; /* Turns green when step is passed */
+}
+
+/* Notice */
+.spx-notice {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #1e3a8a;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Wizard Body - Hiding and sliding steps */
+.wizard-step {
+    display: none;
+    animation: slideIn 0.4s ease-out forwards;
+}
+
+.wizard-step.active-step {
+    display: block;
+}
+
+.step-title {
+    font-weight: 700;
+    font-size: 18px;
+    color: #334155;
+    margin-bottom: 5px;
+}
+
+.spx-divider {
+    border-top: 1px dashed #cbd5e1;
+    margin: 15px 0 20px 0;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(15px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Form Styling */
+.spx-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.spx-input {
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.spx-input:focus {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+}
+
+.spx-file-wrap {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+/* Buttons */
+.spx-btn-sm {
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    margin-left: 8px;
+}
+
+.spx-btn-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+    .spx-card { padding: 20px; }
+    .spx-wizard-header { flex-direction: column; gap: 5px; }
+    .step-indicator { padding: 8px; text-align: left; padding-left: 15px; }
+}
+
+
+
+
+
+
+/* ===========================================
+   ADMIN PAGE WORK - UPDATED (ICON ONLY MODE)
+   =========================================== */
+
+:root {
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 80px; /* Collapse hone par width */
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --text-light: #ecf0f1;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+}
+
+/* Sidebar Styling */
+#sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--primary-color);
+    position: fixed;
+    transition: all 0.3s ease; /* Smooth transition */
+    z-index: 999;
+    color: white;
+    overflow-x: hidden; /* Text bahar na nikle collapse pe */
+}
+
+/* --- YAHAN CHANGE KIYA HAI --- */
+#sidebar.active {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar-header {
+    padding: 20px;
+    background: #1a252f;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Collapse hone par header ka text chhupane ke liye */
+#sidebar.active .sidebar-header span {
+    display: none;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li a {
+    padding: 15px 20px;
+    display: block;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: 0.3s;
+    border-bottom: 1px solid #34495e;
+    white-space: nowrap; /* Text next line mein na jaye */
+}
+
+.sidebar-menu li a:hover {
+    background: var(--accent-color);
+    padding-left: 25px;
+}
+
+.sidebar-menu li a i {
+    margin-right: 15px;
+    width: 20px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* --- ICONS KO CENTER KARNE KE LIYE --- */
+#sidebar.active .sidebar-menu li a {
+    text-align: center;
+    padding: 20px 0;
+}
+
+#sidebar.active .sidebar-menu li a i {
+    margin-right: 0;
+    font-size: 1.4rem; /* Chote mode mein icon thoda bada dikhega */
+}
+
+/* Menu Text Hide karna jab active ho */
+#sidebar.active .sidebar-menu li a span, 
+#sidebar.active .badge-live {
+    display: none;
+}
+
+/* Main Content Styling */
+#content {
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
+    transition: all 0.3s ease;
+    min-height: 100vh;
+}
+
+/* Content adjustment jab sidebar chota ho */
+#content.active {
+    width: calc(100% - var(--sidebar-collapsed-width));
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+/* Navbar/Header */
+.top-nav {
+    background: #fff;
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+}
+
+#sidebarCollapse {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.main-container {
+    padding: 20px;
+}
+
+/* Live Update Badge */
+.badge-live {
+    background: #e74c3c;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    float: right;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.5; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #sidebar { margin-left: calc(-1 * var(--sidebar-width)); }
+    #sidebar.active { margin-left: 0; width: var(--sidebar-width); } /* Mobile pe full dikhega */
+    #content { width: 100%; margin-left: 0; }
+    #content.active { margin-left: 0; }
+}

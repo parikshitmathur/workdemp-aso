@@ -1,0 +1,74 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="admin.master.cs" Inherits="admin_admin" %>
+
+<!DOCTYPE html>
+<html>
+<head id="Head1" runat="server">
+    <title>BakeLab | Admin Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="../assets/css/bakery.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder id="head" runat="server"></asp:ContentPlaceHolder>
+    <style>
+        /* Thoda "Badiya" look dene ke liye extra CSS */
+        .sidebar-menu li a:hover { background: #34495e; color: #3498db !important; transition: 0.3s; }
+        .badge-live { background: red; color: white; font-size: 10px; padding: 2px 5px; border-radius: 4px; animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+        #sidebar.active { min-width: 80px; max-width: 80px; }
+        #sidebar.active span { display: none; }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div style="display: flex; min-height: 100vh;">
+            <nav id="sidebar" style="background: #2c3e50; color: white; min-width: 250px; transition: 0.3s;">
+                <div class="sidebar-header" style="padding: 20px; background: #1a252f; text-align: center;">
+                    <i class="fas fa-user-shield"></i> <span>ADMIN HUB</span>
+                </div>
+                <ul class="sidebar-menu" style="list-style: none; padding: 0;">
+                    <li><a href="dashboard.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                    <li><a href="liveupdate.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-broadcast-tower"></i> <span>Live Updates</span> <span class="badge-live">LIVE</span></a></li>
+                    
+                    <li><a href="viewseller.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-store"></i> <span>View Sellers</span></a></li>
+                    <li><a href="sellerdetails.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-info-circle"></i> <span>Seller Details</span></a></li>
+                    
+                    <li><a href="orders.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-shopping-cart"></i> <span>Orders</span></a></li>
+                    <li><a href="Customers.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-users"></i> <span>Customers List</span></a></li>
+                    <li><a href="adminorganizers.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-calendar-check"></i> <span>Organizers</span></a></li>
+                    
+                    <li><a href="slider.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-images"></i> <span>Banner Slider</span></a></li>
+                    <li><a href="reviews.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-star"></i> <span>Reviews</span></a></li>
+                    <li><a href="admin_reports.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-file-invoice"></i> <span>Reports</span></a></li>
+                    
+                    <li style="border-top: 1px solid #3e4f5f; margin-top: 10px;">
+                        <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" style="padding: 15px; display: block; color: #e74c3c; text-decoration: none; font-weight: bold;">
+                            <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+                        </asp:LinkButton>
+                    </li>
+                </ul>
+            </nav>
+
+            <div id="content" style="flex: 1; display: flex; flex-direction: column;">
+                <div class="top-nav" style="padding: 15px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center;">
+                    <button type="button" id="sidebarCollapse" style="background: none; border: none; font-size: 20px; cursor: pointer;">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <span style="margin-left: 20px; font-weight: bold; color: #555;">Welcome, <span style="color:#3498db;">Admin Master</span></span>
+                </div>
+
+                <div class="main-container" style="padding: 20px;">
+                    <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#sidebarCollapse').on('click', function () {
+                $('#sidebar').toggleClass('active');
+            });
+        });
+    </script>
+</body>
+</html>
