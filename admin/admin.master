@@ -25,11 +25,11 @@
                     <i class="fas fa-user-shield"></i> <span>ADMIN HUB</span>
                 </div>
                 <ul class="sidebar-menu" style="list-style: none; padding: 0;">
-                    <li><a href="dashboard.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                    <li><a href="admin_dashboards.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
                     <li><a href="liveupdate.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-broadcast-tower"></i> <span>Live Updates</span> <span class="badge-live">LIVE</span></a></li>
                     
                     <li><a href="viewseller.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-store"></i> <span>View Sellers</span></a></li>
-                    <li><a href="sellerdetails.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-info-circle"></i> <span>Seller Details</span></a></li>
+                    <li><a href="adminorganizers.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-info-circle"></i> <span> View  Organizers</span></a></li>
                     
                     <li><a href="orders.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-shopping-cart"></i> <span>Orders</span></a></li>
                     <li><a href="Customers.aspx" style="padding: 15px; display: block; color: white; text-decoration: none;"><i class="fas fa-users"></i> <span>Customers List</span></a></li>

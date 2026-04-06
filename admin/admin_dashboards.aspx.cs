@@ -18,35 +18,107 @@ public partial class admin_dashboards : System.Web.UI.Page
     {
         if (!IsPostBack)
         {
-            // Admin Check Yahan Laga Lena agar Login Page hai toh
+            // Admin Check Yahan Laga Lena agar Login Page hai toh (e.g. Session Check)
 
-            FetchAdminStats();
-            LoadTopSellers();
-            LoadAllPortalOrders();
-            PrepareCircleChartData();
+            // First time page load pe filter ka data load karega
+            LoadDashboardData();
         }
     }
 
-    // 1. 4 Bade Dabbe (Top Stats)
-    private void FetchAdminStats()
+    // Dropdown (Filter) change hone pe ye call hoga
+    protected void ddlDateFilter_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (ddlDateFilter.SelectedValue == "Custom")
+        {
+            pnlCustomDate.Visible = true; // Agar user Custom Date select kare toh TextBox dikhao
+        }
+        else
+        {
+            pnlCustomDate.Visible = false; // Baki filters mein textboxes chupado
+            LoadDashboardData();
+        }
+    }
+
+    // Custom Dates daal kar Apply Button dabane pe
+    protected void btnFilter_Click(object sender, EventArgs e)
+    {
+        LoadDashboardData();
+    }
+
+    // Main Function jo filter ke hisab se StartDate aur EndDate nikalega
+    private void LoadDashboardData()
+    {
+        DateTime startDate = new DateTime(2000, 1, 1);
+        DateTime endDate = DateTime.Now.AddDays(1); // Future buffer for accurate time
+        DateTime now = DateTime.Now;
+
+        switch (ddlDateFilter.SelectedValue)
+        {
+            case "Today":
+                startDate = now.Date;
+                endDate = now.Date.AddDays(1).AddSeconds(-1);
+                break;
+            case "Yesterday":
+                startDate = now.Date.AddDays(-1);
+                endDate = startDate.AddDays(1).AddSeconds(-1);
+                break;
+            case "ThisWeek":
+                int diff = (7 + (now.DayOfWeek - DayOfWeek.Monday)) % 7;
+                startDate = now.AddDays(-1 * diff).Date;
+                endDate = now.Date.AddDays(1).AddSeconds(-1);
+                break;
+            case "ThisMonth":
+                startDate = new DateTime(now.Year, now.Month, 1);
+                endDate = startDate.AddMonths(1).AddSeconds(-1);
+                break;
+            case "Custom":
+                // YAHAN FIX KIYA HAI: Variables ko TryParse se pehle declare kar diya
+                DateTime fd;
+                DateTime td;
+
+                if (DateTime.TryParse(txtFromDate.Text, out fd) && DateTime.TryParse(txtToDate.Text, out td))
+                {
+                    startDate = fd.Date;
+                    endDate = td.Date.AddDays(1).AddSeconds(-1);
+                }
+                break;
+            case "AllTime":
+            default:
+                startDate = new DateTime(2000, 1, 1);
+                endDate = now.AddDays(1);
+                break;
+        }
+
+        // Sab jagah Dates bhej do data lane ke liye
+        FetchAdminStats(startDate, endDate);
+        LoadTopSellers(startDate, endDate);
+        LoadAllPortalOrders(startDate, endDate);
+        PrepareCircleChartData(startDate, endDate);
+    }
+
+    // 1. 4 Bade Dabbe (Top Stats) - with date parameters
+    private void FetchAdminStats(DateTime startDate, DateTime endDate)
     {
         using (SqlConnection con = new SqlConnection(cs))
         {
             string query = @"
-                -- Total Revenue (Sirf Delivered Orders ka paisa)
-                SELECT ISNULL(SUM(FinalGrandTotal),0) FROM Orders WHERE OrderStatus = 'Delivered';
+                -- Total Revenue (Sirf Delivered Orders ka paisa us date range me)
+                SELECT ISNULL(SUM(FinalGrandTotal),0) FROM Orders WHERE OrderStatus = 'Delivered' AND CreatedAt >= @StartDate AND CreatedAt <= @EndDate;
                 
                 -- Total Orders
-                SELECT COUNT(*) FROM Orders;
+                SELECT COUNT(*) FROM Orders WHERE CreatedAt >= @StartDate AND CreatedAt <= @EndDate;
                 
-                -- Active Sellers (Jo block nahi hain)
+                -- Active Sellers (Ye fix rahega, overall kitne active sellers hain portal pe)
                 SELECT COUNT(*) FROM Sellers WHERE IsApproved = 1;
                 
                 -- Cancelled Orders
-                SELECT COUNT(*) FROM Orders WHERE OrderStatus = 'Cancelled';
+                SELECT COUNT(*) FROM Orders WHERE OrderStatus = 'Cancelled' AND CreatedAt >= @StartDate AND CreatedAt <= @EndDate;
             ";
 
             SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@StartDate", startDate);
+            cmd.Parameters.AddWithValue("@EndDate", endDate);
+
             con.Open();
             using (SqlDataReader dr = cmd.ExecuteReader())
             {
@@ -65,7 +137,7 @@ public partial class admin_dashboards : System.Web.UI.Page
     }
 
     // 2. Kis Bakery ne kitna becha aur kitne cancel kiye
-    private void LoadTopSellers()
+    private void LoadTopSellers(DateTime startDate, DateTime endDate)
     {
         using (SqlConnection con = new SqlConnection(cs))
         {
@@ -78,11 +150,16 @@ public partial class admin_dashboards : System.Web.UI.Page
                 FROM Orders o
                 INNER JOIN OrderItems oi ON o.OrderID = oi.OrderID
                 LEFT JOIN SellerDetails sd ON oi.SellerID = sd.SellerID
+                WHERE o.CreatedAt >= @StartDate AND o.CreatedAt <= @EndDate
                 GROUP BY sd.ShopName
                 ORDER BY Revenue DESC, TotalOrders DESC
             ";
 
-            SqlDataAdapter sda = new SqlDataAdapter(q, con);
+            SqlCommand cmd = new SqlCommand(q, con);
+            cmd.Parameters.AddWithValue("@StartDate", startDate);
+            cmd.Parameters.AddWithValue("@EndDate", endDate);
+
+            SqlDataAdapter sda = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();
             sda.Fill(dt);
 
@@ -91,8 +168,8 @@ public partial class admin_dashboards : System.Web.UI.Page
         }
     }
 
-    // 3. Poore portal ke recent orders (Bakery name ke sath)
-    private void LoadAllPortalOrders()
+    // 3. Poore portal ke orders (Bakery name ke sath)
+    private void LoadAllPortalOrders(DateTime startDate, DateTime endDate)
     {
         using (SqlConnection con = new SqlConnection(cs))
         {
@@ -104,10 +181,15 @@ public partial class admin_dashboards : System.Web.UI.Page
                     o.OrderStatus,
                     ISNULL((SELECT TOP 1 ShopName FROM SellerDetails sd INNER JOIN OrderItems oi ON sd.SellerID = oi.SellerID WHERE oi.OrderID = o.OrderID), 'Mixed/Unknown') as ShopName
                 FROM Orders o
+                WHERE o.CreatedAt >= @StartDate AND o.CreatedAt <= @EndDate
                 ORDER BY o.CreatedAt DESC
             ";
 
-            SqlDataAdapter sda = new SqlDataAdapter(q, con);
+            SqlCommand cmd = new SqlCommand(q, con);
+            cmd.Parameters.AddWithValue("@StartDate", startDate);
+            cmd.Parameters.AddWithValue("@EndDate", endDate);
+
+            SqlDataAdapter sda = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();
             sda.Fill(dt);
 
@@ -116,23 +198,26 @@ public partial class admin_dashboards : System.Web.UI.Page
         }
     }
 
-    // 4. Circle Chart ka Data (Percentage ke liye Status Grouping)
-    private void PrepareCircleChartData()
+    // 4. Circle Chart ka Data 
+    private void PrepareCircleChartData(DateTime startDate, DateTime endDate)
     {
         List<string> labels = new List<string>();
         List<int> data = new List<int>();
 
         using (SqlConnection con = new SqlConnection(cs))
         {
-            // Pura Data Status ke hisaab se count karega
             string q = @"
                 SELECT OrderStatus, COUNT(*) as StatusCount 
                 FROM Orders 
+                WHERE CreatedAt >= @StartDate AND CreatedAt <= @EndDate
                 GROUP BY OrderStatus
                 ORDER BY StatusCount DESC
             ";
 
             SqlCommand cmd = new SqlCommand(q, con);
+            cmd.Parameters.AddWithValue("@StartDate", startDate);
+            cmd.Parameters.AddWithValue("@EndDate", endDate);
+
             con.Open();
             SqlDataReader dr = cmd.ExecuteReader();
 

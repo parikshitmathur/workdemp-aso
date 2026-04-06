@@ -9,7 +9,7 @@
         /* === PREMIUM DASHBOARD CONTENT CSS === */
         .bky-dashboard-wrapper { max-width: 1400px; margin: 0 auto; padding: 20px; font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; }
         
-        .bky-header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+        .bky-header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
         .bky-main-heading { font-size: 28px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; margin: 0; }
         .bky-datetime-display { background: white; padding: 8px 16px; border-radius: 50px; color: #475569; font-size: 14px; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.03); display: flex; align-items: center; gap: 8px; }
         
@@ -75,6 +75,26 @@
             </div>
         </div>
 
+        <div class="bky-panel" style="margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; padding: 15px 25px;">
+            <strong style="color: #334155; font-size: 15px;"><i class="fas fa-filter text-primary"></i> Filter Data:</strong>
+            
+            <asp:DropDownList ID="ddlDateFilter" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlDateFilter_SelectedIndexChanged" CssClass="form-control" style="padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-family: 'Plus Jakarta Sans', sans-serif;">
+                <asp:ListItem Text="Today (Roj Ka)" Value="Today" Selected="True"></asp:ListItem>
+                <asp:ListItem Text="Yesterday" Value="Yesterday"></asp:ListItem>
+                <asp:ListItem Text="This Week" Value="ThisWeek"></asp:ListItem>
+                <asp:ListItem Text="This Month" Value="ThisMonth"></asp:ListItem>
+                <asp:ListItem Text="All Time" Value="AllTime"></asp:ListItem>
+                <asp:ListItem Text="Custom Dates" Value="Custom"></asp:ListItem>
+            </asp:DropDownList>
+
+            <asp:Panel ID="pnlCustomDate" runat="server" Visible="false" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <asp:TextBox ID="txtFromDate" runat="server" TextMode="Date" style="padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none;"></asp:TextBox>
+                <span style="color: #64748b; font-weight: bold;">To</span>
+                <asp:TextBox ID="txtToDate" runat="server" TextMode="Date" style="padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none;"></asp:TextBox>
+                <asp:Button ID="btnFilter" runat="server" Text="Apply Filter" OnClick="btnFilter_Click" style="padding: 8px 20px; background: #4f46e5; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;" />
+            </asp:Panel>
+        </div>
+
         <div class="bky-metrics-row">
             <div class="bky-metric-box green-gradient">
                 <div class="bky-metric-label">Portal Revenue (Delivered)</div>
@@ -126,7 +146,7 @@
                             </asp:TemplateField>
                         </Columns>
                         <EmptyDataTemplate>
-                            <div style="text-align:center; padding: 20px; color:#94a3b8;">No seller data found.</div>
+                            <div style="text-align:center; padding: 20px; color:#94a3b8;">No seller data found for this period.</div>
                         </EmptyDataTemplate>
                     </asp:GridView>
                 </div>
@@ -136,7 +156,7 @@
 
         <div class="bky-panel" style="margin-bottom: 50px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-                <h3 class="bky-section-heading" style="margin:0;"><i class="fas fa-history text-secondary"></i> Live Portal Orders (All Bakeries)</h3>
+                <h3 class="bky-section-heading" style="margin:0;"><i class="fas fa-history text-secondary"></i> Portal Orders</h3>
                 <a href="orders.aspx" style="text-decoration:none; font-size:13px; font-weight:700; color:#6366f1;">View All Orders</a>
             </div>
             <div class="table-responsive">
@@ -162,7 +182,7 @@
                         </asp:TemplateField>
                     </Columns>
                     <EmptyDataTemplate>
-                        <div style="text-align:center; padding: 30px; color:#94a3b8;">No recent orders.</div>
+                        <div style="text-align:center; padding: 30px; color:#94a3b8;">No orders found for this period.</div>
                     </EmptyDataTemplate>
                 </asp:GridView>
             </div>

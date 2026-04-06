@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="Customize Your Event | BakeLab" Language="C#" MasterPageFile="~/bakery/MasterPage.master" AutoEventWireup="true" CodeFile="organizercustom.aspx.cs" Inherits="bakery_organizercustom" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="Server">4
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="Server">
     <style>
         :root { --event-blue: #1a237e; --p-red: #ff4d6d; }
         body { background: #f4f7f9; }
@@ -66,21 +66,40 @@
                             <img id="imgPreview" class="preview-img" src="#" alt="Theme Preview" />
                         </div>
                     </div>
-                    <div class="col-lg-6 mb-5">
-                        <h5 class="font-weight-bold mb-4"><span class="step-num">3</span> Event Details</h5>
-                        <div class="mb-3">
-                            <label class="small font-weight-bold text-muted">ESTIMATED GUESTS</label>
-                            <asp:TextBox ID="txtGuests" runat="server" CssClass="form-control rounded-pill" placeholder="e.g. 50 - 100 People" TextMode="Number"></asp:TextBox>
-                        </div>
-                        <div class="mb-3">
-                            <label class="small font-weight-bold text-muted">EVENT DATE</label>
-                            <asp:TextBox ID="txtDate" runat="server" CssClass="form-control rounded-pill" TextMode="Date"></asp:TextBox>
-                        </div>
-                        <div class="mb-3">
-                            <label class="small font-weight-bold text-muted">VENUE ADDRESS</label>
-                            <asp:TextBox ID="txtVenue" runat="server" CssClass="form-control rounded-pill" placeholder="Enter venue location"></asp:TextBox>
-                        </div>
-                    </div>
+             <div class="col-lg-6 mb-5">
+    <h5 class="font-weight-bold mb-4"><span class="step-num">3</span> Event Details</h5>
+    
+    <div class="mb-3">
+        <label class="small font-weight-bold text-muted">ESTIMATED GUESTS</label>
+        <asp:TextBox ID="txtGuests" runat="server" CssClass="form-control rounded-pill" 
+            placeholder="e.g. 50" TextMode="Number" min="1" required="required">
+        </asp:TextBox>
+    </div>
+    
+    <div class="mb-3">
+        <label class="small font-weight-bold text-muted">EVENT DATE</label>
+        <asp:TextBox ID="txtDate" runat="server" ClientIDMode="Static" 
+            CssClass="form-control rounded-pill" TextMode="Date" required="required">
+        </asp:TextBox>
+    </div>
+    
+    <div class="mb-3">
+        <label class="small font-weight-bold text-muted">VENUE ADDRESS</label>
+        <asp:TextBox ID="txtVenue" runat="server" CssClass="form-control rounded-pill" 
+            placeholder="Enter venue location" required="required">
+        </asp:TextBox>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        var dateInput = document.getElementById('txtDate');
+        // Aaj ki date nikal rahe hain YYYY-MM-DD format mein
+        var today = new Date().toISOString().split('T')[0];
+        // 'min' attribute set kar diya, ab calendar purani date lene se mana kar dega
+        dateInput.setAttribute('min', today);
+    };
+</script>
                 </div>
 
                 <div class="mb-5">

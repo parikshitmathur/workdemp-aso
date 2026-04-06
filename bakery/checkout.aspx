@@ -28,22 +28,47 @@
 
     <div class="container py-5">
         <div class="row">
-            <div class="col-lg-7">
-                <div class="checkout-card">
-                    <h4 class="font-weight-bold mb-4">Delivery Details 📍</h4>
-                    <div class="gps-btn" id="btnGPS" onclick="getLocation()"><i class="fa-solid fa-location-crosshairs mr-2"></i> Auto-Detect My Location</div>
-                    <div class="row">
-                        <div class="col-md-6"><label class="small font-weight-bold">NAME</label><asp:TextBox ID="txtName" runat="server" CssClass="form-control form-input"></asp:TextBox></div>
-                        <div class="col-md-6"><label class="small font-weight-bold">PHONE</label><asp:TextBox ID="txtPhone" runat="server" CssClass="form-control form-input"></asp:TextBox></div>
-                    </div>
-                    <label class="small font-weight-bold">ADDRESS</label>
-                    <asp:TextBox ID="txtAddress" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control form-input"></asp:TextBox>
-                    <div class="row">
-                        <div class="col-md-6"><asp:TextBox ID="txtCity" runat="server" placeholder="City" CssClass="form-control form-input"></asp:TextBox></div>
-                        <div class="col-md-6"><asp:TextBox ID="txtPincode" runat="server" placeholder="Pincode" CssClass="form-control form-input"></asp:TextBox></div>
-                    </div>
-                </div>
+    <div class="col-lg-7">
+    <div class="checkout-card">
+        <h4 class="font-weight-bold mb-4">Delivery Details 📍</h4>
+        <div class="gps-btn" id="btnGPS" onclick="getLocation()">
+            <i class="fa-solid fa-location-crosshairs mr-2"></i> Auto-Detect My Location
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <label class="small font-weight-bold">NAME</label>
+                <asp:TextBox ID="txtName" runat="server" CssClass="form-control form-input" required="required"></asp:TextBox>
             </div>
+            <div class="col-md-6">
+                <label class="small font-weight-bold">PHONE</label>
+                <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control form-input" 
+                    MaxLength="10" 
+                    onkeypress="return event.charCode >= 48 && event.charCode <= 57" 
+                    onpaste="return false;" 
+                    required="required">
+                </asp:TextBox>
+            </div>
+        </div>
+        
+        <label class="small font-weight-bold">ADDRESS</label>
+        <asp:TextBox ID="txtAddress" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control form-input" required="required"></asp:TextBox>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <asp:TextBox ID="txtCity" runat="server" placeholder="City" CssClass="form-control form-input" required="required"></asp:TextBox>
+            </div>
+            <div class="col-md-6">
+                <asp:TextBox ID="txtPincode" runat="server" placeholder="Pincode" CssClass="form-control form-input" 
+                    MaxLength="6" 
+                    onkeypress="return event.charCode >= 48 && event.charCode <= 57" 
+                    onpaste="return false;" 
+                    required="required">
+                </asp:TextBox>
+            </div>
+        </div>
+    </div>
+</div>
             <div class="col-lg-5">
                 <div class="checkout-card border-top border-danger" style="border-width: 5px !important;">
                     <h4 class="font-weight-bold mb-4">Summary 🧾</h4>

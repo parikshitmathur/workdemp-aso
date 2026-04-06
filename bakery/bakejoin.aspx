@@ -33,7 +33,11 @@
                         
                         <asp:Panel ID="pnlReg1" runat="server">
                             <asp:TextBox ID="txtRegName" runat="server" CssClass="p-input" placeholder="Full Name"></asp:TextBox>
-                            <asp:TextBox ID="txtRegPhone" runat="server" CssClass="p-input" placeholder="Mobile Number" MaxLength="10"></asp:TextBox>
+                            <asp:TextBox ID="txtRegPhone" runat="server" CssClass="p-input" 
+    placeholder="Mobile Number" MaxLength="10" 
+    onkeypress="return event.charCode >= 48 && event.charCode <= 57" 
+    onpaste="return false;">
+</asp:TextBox>
                             <asp:TextBox ID="txtRegEmail" runat="server" CssClass="p-input" placeholder="Email Address"></asp:TextBox>
                             <asp:Button ID="btnRegSend" runat="server" Text="Verify & Register" CssClass="btn-bake-auth btn-red" OnClick="btnRegSend_Click" />
                             <div style="text-align: center; margin-top: 20px;">

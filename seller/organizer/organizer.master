@@ -61,7 +61,7 @@
                 <a href="OrgInquiries.aspx" class="nav-link-item"><i class="fas fa-calendar-check"></i> New Inquiries</a>
           
                 <a href="OrgChat.aspx" class="nav-link-item"><i class="fas fa-comment-dots"></i> Chat Messages</a>
-                <a href="OrgProfile.aspx" class="nav-link-item"><i class="fas fa-user-circle"></i> Profile Settings</a>
+                <a href="orgprofile.aspx" class="nav-link-item"><i class="fas fa-user-circle"></i> Profile Settings</a>
                 <hr />
                 <asp:LinkButton ID="btnLogout" runat="server" CssClass="nav-link-item text-danger" OnClick="btnLogout_Click">
                     <i class="fas fa-sign-out-alt"></i> Logout

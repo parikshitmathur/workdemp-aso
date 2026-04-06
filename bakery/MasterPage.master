@@ -780,6 +780,79 @@
             .mobile-header { display: none !important; }
             .mobile-bottom-nav { display: none !important; }
         }
+
+
+
+        /* Container ko relative banayenge taaki menu iske hisaab se position ho */
+.dropup-container {
+    position: relative;
+}
+
+/* Dropup Menu ka Design */
+.dropup-menu {
+    display: none; /* By default hide rahega */
+    position: absolute;
+    bottom: calc(100% + 10px); /* Navbar ke theek thoda upar khulega */
+    right: -10px; /* Profile icon ke right side align karne ke liye (adjust as needed) */
+    background: #ffffff;
+    min-width: 160px;
+    border-radius: 12px;
+    box-shadow: 0px -5px 20px rgba(0, 0, 0, 0.15);
+    flex-direction: column;
+    padding: 8px 0;
+    z-index: 1000;
+    animation: slideUpFade 0.2s ease-out;
+}
+
+/* Menu ke andar ke links */
+.dropup-menu a, .dropup-menu .logout-btn {
+    color: #334155;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s;
+    border: none;
+    background: none;
+    text-align: left;
+    width: 100%;
+}
+
+.dropup-menu a:hover, .dropup-menu .logout-btn:hover {
+    background: #f1f5f9;
+    color: #4f46e5; /* Hover pe icon aur text ka color change */
+}
+
+/* Divider Line */
+.dropup-menu hr {
+    margin: 5px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Logout Button Special Styling */
+.dropup-menu .logout-btn {
+    color: #ef4444; /* Laal rang logout ke liye */
+    font-weight: 600;
+}
+.dropup-menu .logout-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* JS ke zariye ye class add/remove hogi */
+.dropup-menu.show {
+    display: flex;
+}
+
+/* Smooth opening animation */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
     </style>
 </head>
 <body>
@@ -1026,9 +1099,22 @@
                 <i class="fas fa-shopping-cart"></i><span>Cart</span>
                 <asp:Label ID="lblCartMob" runat="server" CssClass="badge-premium" Text="0"></asp:Label>
             </a>
-            <a href="Profile.aspx" class="m-nav-item">
-                <i class="fas fa-user"></i><span>Profile</span>
-            </a>
+          <div class="m-nav-item dropup-container">
+    <a href="javascript:void(0);" class="dropup-trigger" onclick="toggleProfileMenu(event)">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </a>
+
+    <div class="dropup-menu" id="profileDropup">
+        <a href="Profile.aspx"><i class="fas fa-id-badge"></i> My Profile</a>
+        <a href="my-account.aspx"><i class="fas fa-box-open"></i> My Orders</a>
+        <hr />
+        
+        <asp:LinkButton ID="LinkButton1" runat="server" OnClick="btnLogout_Click" CssClass="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </asp:LinkButton>
+    </div>
+</div>
         </nav>
 
         <!-- Theme FAB (mobile) -->
@@ -1109,6 +1195,27 @@
     ======================== -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Profile button click hone par menu toggle karega
+        function toggleProfileMenu(event) {
+            event.stopPropagation(); // Ye zaroori hai taaki bahar click wala function turant trigger na ho
+            var dropup = document.getElementById("profileDropup");
+            dropup.classList.toggle("show");
+        }
+
+        // Agar user screen pe kahin aur click kare, toh menu khud band ho jayega
+        window.onclick = function (event) {
+            var dropup = document.getElementById("profileDropup");
+            if (dropup && dropup.classList.contains('show')) {
+                // Agar click kiya hua element dropup ke andar nahi hai, toh menu band kar do
+                if (!event.target.matches('.dropup-container') && !event.target.closest('.dropup-container')) {
+                    dropup.classList.remove('show');
+                }
+            }
+        }
+</script>
+
 
     <script type="application/ld+json">
     {

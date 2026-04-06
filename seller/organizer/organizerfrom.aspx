@@ -52,7 +52,7 @@
                     <h5 class="font-weight-bold mb-4">Step 1: Create Profile</h5>
                     <div class="form-group">
                         <label class="small font-weight-bold">Full Name</label>
-                        <asp:TextBox ID="OrgFullName" runat="server" CssClass="form-control" placeholder="Parikshit Mathur"></asp:TextBox>
+                        <asp:TextBox ID="OrgFullName" runat="server" CssClass="form-control" placeholder="Your Name "></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfv1" runat="server" ControlToValidate="OrgFullName" ErrorMessage="Naam toh likho bhai!" CssClass="val-error" Display="Dynamic" ValidationGroup="vg1"></asp:RequiredFieldValidator>
                     </div>
 
@@ -64,12 +64,25 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label class="small font-weight-bold">Phone (10 Digits)</label>
-                            <asp:TextBox ID="OrgPhone" runat="server" CssClass="form-control" placeholder="9610229171" MaxLength="10" TextMode="Number"></asp:TextBox>
-                            <asp:RequiredFieldValidator ID="rfv3" runat="server" ControlToValidate="OrgPhone" ErrorMessage="Phone required!" CssClass="val-error" Display="Dynamic" ValidationGroup="vg1"></asp:RequiredFieldValidator>
-                            <asp:RegularExpressionValidator ID="rev2" runat="server" ControlToValidate="OrgPhone" ValidationExpression="^[0-9]{10}$" ErrorMessage="Exactly 10 digits chahiye!" CssClass="val-error" Display="Dynamic" ValidationGroup="vg1"></asp:RegularExpressionValidator>
-                        </div>
+                      <div class="col-md-6 form-group">
+    <label class="small font-weight-bold">Phone (10 Digits)</label>
+    
+    <asp:TextBox ID="OrgPhone" runat="server" CssClass="form-control" 
+        placeholder="96....." MaxLength="10" 
+        onkeypress="return event.charCode >= 48 && event.charCode <= 57" 
+        onpaste="return false;">
+    </asp:TextBox>
+    
+    <asp:RequiredFieldValidator ID="rfv3" runat="server" ControlToValidate="OrgPhone" 
+        ErrorMessage="Phone required!" CssClass="val-error" 
+        Display="Dynamic" ValidationGroup="vg1">
+    </asp:RequiredFieldValidator>
+    
+    <asp:RegularExpressionValidator ID="rev2" runat="server" ControlToValidate="OrgPhone" 
+        ValidationExpression="^[0-9]{10}$" ErrorMessage="Exactly 10 digits chahiye!" 
+        CssClass="val-error" Display="Dynamic" ValidationGroup="vg1">
+    </asp:RegularExpressionValidator>
+</div>
                         <div class="col-md-6 form-group">
                             <label class="small font-weight-bold">Password</label>
                             <asp:TextBox ID="OrgPassword" runat="server" CssClass="form-control" TextMode="Password" placeholder="••••••"></asp:TextBox>

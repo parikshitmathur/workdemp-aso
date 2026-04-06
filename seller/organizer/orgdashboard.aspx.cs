@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Configuration;
@@ -9,16 +8,16 @@ public partial class seller_organizer_orgdashboard : System.Web.UI.Page
 {
     string cs = ConfigurationManager.ConnectionStrings["bakery"].ConnectionString;
 
-    // Seller ID nikaalne ka safe tareeka (.NET 4.0 compatible)
-    private int SellerID
+    // ✅ FIXED: OrgID use karo
+    private int OrgID
     {
-        get { return Session["SellerID"] != null ? Convert.ToInt32(Session["SellerID"]) : 0; }
+        get { return Session["OrgID"] != null ? Convert.ToInt32(Session["OrgID"]) : 0; }
     }
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        // 1. Security Check (Fixed Null Check for .NET 4.0)
-        if (Session["SellerID"] == null || Session["UserType"] == null || Session["UserType"].ToString() != "Organizer")
+        // ✅ SECURITY FIX
+        if (Session["OrgID"] == null || Session["UserType"] == null || Session["UserType"].ToString() != "Organizer")
         {
             Response.Redirect("~/seller/organizer/orglogin.aspx");
             return;
@@ -27,38 +26,99 @@ public partial class seller_organizer_orgdashboard : System.Web.UI.Page
         if (!IsPostBack)
         {
             LoadOrganizerInfo();
-            LoadDashboardStats();
-            LoadRecentBookings();
+            LoadDashboardData();
         }
     }
 
+    // ✅ ORGANIZER NAME FIX
     private void LoadOrganizerInfo()
     {
         using (SqlConnection con = new SqlConnection(cs))
         {
-            string query = "SELECT FullName FROM Sellers WHERE SellerID = @Sid";
+            string query = "SELECT OrgFullName FROM BakeOrganizers WHERE OrgID = @id";
             SqlCommand cmd = new SqlCommand(query, con);
-            cmd.Parameters.AddWithValue("@Sid", SellerID);
+            cmd.Parameters.AddWithValue("@id", OrgID);
+
             con.Open();
             object name = cmd.ExecuteScalar();
-            if (name != null) lblOrgName.Text = name.ToString();
+
+            if (name != null)
+                lblOrgName.Text = name.ToString();
         }
-        lblDate.Text = DateTime.Now.ToString("ddd, dd MMM yyyy");
+
+        lblDate.Text = DateTime.Now.ToString("dd MMM yyyy");
     }
 
-    private void LoadDashboardStats()
+    protected void ddlDateFilter_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        pnlCustomDate.Visible = ddlDateFilter.SelectedValue == "Custom";
+        if (!pnlCustomDate.Visible)
+            LoadDashboardData();
+    }
+
+    protected void btnFilter_Click(object sender, EventArgs e)
+    {
+        LoadDashboardData();
+    }
+
+    private void LoadDashboardData()
+    {
+        DateTime startDate = new DateTime(2000, 1, 1);
+        DateTime endDate = DateTime.Now;
+        DateTime now = DateTime.Now;
+
+        switch (ddlDateFilter.SelectedValue)
+        {
+            case "Today":
+                startDate = now.Date;
+                endDate = now.Date.AddDays(1);
+                break;
+
+            case "Yesterday":
+                startDate = now.Date.AddDays(-1);
+                endDate = now.Date;
+                break;
+
+            case "ThisWeek":
+                int diff = (7 + (now.DayOfWeek - DayOfWeek.Monday)) % 7;
+                startDate = now.AddDays(-diff).Date;
+                endDate = now;
+                break;
+
+            case "ThisMonth":
+                startDate = new DateTime(now.Year, now.Month, 1);
+                endDate = now;
+                break;
+
+            case "Custom":
+                DateTime fd, td;
+                if (DateTime.TryParse(txtFromDate.Text, out fd) && DateTime.TryParse(txtToDate.Text, out td))
+                {
+                    startDate = fd;
+                    endDate = td;
+                }
+                break;
+        }
+
+        LoadDashboardStats(startDate, endDate);
+        LoadRecentBookings(startDate, endDate);
+    }
+
+    // ✅ STATS FIX
+    private void LoadDashboardStats(DateTime startDate, DateTime endDate)
     {
         using (SqlConnection con = new SqlConnection(cs))
         {
             string query = @"
-                SELECT 
-                (SELECT COUNT(*) FROM CustomCakeRequests WHERE SellerID = @Sid AND Status = 'Pending') AS NewInquiries,
-                (SELECT COUNT(*) FROM CustomCakeRequests WHERE SellerID = @Sid AND Status = 'Confirmed') AS ActiveEvents,
-                (SELECT COUNT(*) FROM Orders o INNER JOIN OrderItems oi ON o.OrderID = oi.OrderID WHERE oi.SellerID = @Sid AND o.OrderStatus IN ('Placed', 'Pending')) AS PendingTasks,
-                (SELECT ISNULL(SUM(o.FinalGrandTotal), 0) FROM Orders o INNER JOIN OrderItems oi ON o.OrderID = oi.OrderID WHERE oi.SellerID = @Sid AND o.OrderStatus = 'Delivered') AS Revenue";
+            SELECT 
+            (SELECT COUNT(*) FROM CustomCakeRequests WHERE SellerID=@id AND Status='Pending') AS NewInquiries,
+            (SELECT COUNT(*) FROM CustomCakeRequests WHERE SellerID=@id AND Status='Confirmed') AS ActiveEvents,
+            (SELECT COUNT(*) FROM Orders o INNER JOIN OrderItems oi ON o.OrderID=oi.OrderID WHERE oi.SellerID=@id) AS PendingTasks,
+            (SELECT ISNULL(SUM(o.FinalGrandTotal),0) FROM Orders o INNER JOIN OrderItems oi ON o.OrderID=oi.OrderID WHERE oi.SellerID=@id) AS Revenue";
 
             SqlCommand cmd = new SqlCommand(query, con);
-            cmd.Parameters.AddWithValue("@Sid", SellerID);
+            cmd.Parameters.AddWithValue("@id", OrgID);
+
             con.Open();
             SqlDataReader dr = cmd.ExecuteReader();
 
@@ -67,79 +127,65 @@ public partial class seller_organizer_orgdashboard : System.Web.UI.Page
                 lblNewInquiries.Text = dr["NewInquiries"].ToString();
                 lblActiveEvents.Text = dr["ActiveEvents"].ToString();
                 lblPendingTasks.Text = dr["PendingTasks"].ToString();
-
-                decimal rev = Convert.ToDecimal(dr["Revenue"]);
-                lblTotalRevenue.Text = rev.ToString("N0");
+                lblTotalRevenue.Text = Convert.ToDecimal(dr["Revenue"]).ToString("N0");
             }
-            dr.Close();
         }
     }
 
-    private void LoadRecentBookings()
+    // ✅ BOOKINGS FIX
+    private void LoadRecentBookings(DateTime startDate, DateTime endDate)
     {
         using (SqlConnection con = new SqlConnection(cs))
         {
-            // Yahan 'RequestType AS EventType' likhna zaroori hai 
-            // aur 'sd.City AS EventLocation' bhi add karna hai
             string query = @"
-            SELECT TOP 5 
-                c.RequestID, 
-                c.RequestType AS EventType, 
-                c.CustomerName, 
-                c.Status, 
-                c.CreatedAt AS EventDate,
-                ISNULL(sd.City, 'N/A') AS EventLocation
-            FROM CustomCakeRequests c
-            LEFT JOIN SellerDetails sd ON c.SellerID = sd.SellerID
-            WHERE c.SellerID = @Sid 
-            ORDER BY c.CreatedAt DESC";
+            SELECT TOP 10 
+                RequestID,
+                RequestType AS EventType,
+                CustomerName,
+                Status,
+                CreatedAt AS EventDate
+            FROM CustomCakeRequests
+            WHERE SellerID=@id
+            ORDER BY CreatedAt DESC";
 
             SqlCommand cmd = new SqlCommand(query, con);
-            cmd.Parameters.AddWithValue("@Sid", SellerID);
+            cmd.Parameters.AddWithValue("@id", OrgID);
 
-            SqlDataAdapter sda = new SqlDataAdapter(cmd);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();
-            sda.Fill(dt);
+            da.Fill(dt);
 
             gvRecentBookings.DataSource = dt;
             gvRecentBookings.DataBind();
         }
     }
 
-    // 🔹 Fixes the CS1061 Error (RowDataBound Event)
     protected void gvRecentBookings_RowDataBound(object sender, GridViewRowEventArgs e)
     {
-        if (e.Row.RowType == DataControlRowType.DataRow)
-        {
-            // Adding dynamic hover effects
-            e.Row.Attributes["onmouseover"] = "this.style.backgroundColor='#f8fafc'; this.style.cursor='pointer';";
-            e.Row.Attributes["onmouseout"] = "this.style.backgroundColor='';";
-        }
     }
 
-    // 🔹 Status Badge Logic
     protected string GetStatusPill(string status)
     {
-        if (string.IsNullOrEmpty(status)) return "<span class='status-badge bg-secondary'>Unknown</span>";
+        if (string.IsNullOrEmpty(status))
+            return "<span class='org-status-pill'>Unknown</span>";
+
         string s = status.ToLower();
-        string cssClass = "bg-secondary";
 
-        if (s == "pending") cssClass = "status-pending";
-        else if (s == "confirmed" || s == "placed" || s == "accepted") cssClass = "status-placed";
-        else if (s == "cancelled" || s == "rejected") cssClass = "status-cancelled";
-
-        return string.Format("<span class='status-badge {0}'>{1}</span>", cssClass, status);
+        if (s == "pending")
+            return "<span class='org-status-pill status-pending'>Pending</span>";
+        else if (s == "confirmed")
+            return "<span class='org-status-pill status-confirmed'>Confirmed</span>";
+        else
+            return "<span class='org-status-pill status-cancelled'>Cancelled</span>";
     }
 
-    // 🔹 Initials Logic (Fixes the CS0103 Error)
     protected string GetInitials(object nameObj)
     {
-        string name = (nameObj != null && nameObj != DBNull.Value) ? nameObj.ToString() : "U";
-        if (string.IsNullOrWhiteSpace(name)) return "U";
+        string name = nameObj != null ? nameObj.ToString() : "U";
 
-        string[] parts = name.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length == 1) return parts[0].Substring(0, 1).ToUpper();
+        string[] parts = name.Split(' ');
+        if (parts.Length == 1) return parts[0][0].ToString().ToUpper();
 
-        return (parts[0][0].ToString() + parts[parts.Length - 1][0].ToString()).ToUpper();
+        return (parts[0][0].ToString() + parts[1][0].ToString()).ToUpper();
     }
 }

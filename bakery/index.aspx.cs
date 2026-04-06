@@ -181,19 +181,29 @@ public partial class bakery_index : System.Web.UI.Page
             }
         }
     }
-
     private void BindCategories()
     {
         using (SqlConnection conn = new SqlConnection(connStr))
         {
-            string query = "SELECT TOP 12 CategoryID, CategoryName FROM SellerCategories ORDER BY CategoryName ASC";
+            // ✅ DISTINCT + GROUP BY se duplicates khatam
+            string query = @"SELECT TOP 12 MIN(CategoryID) as CategoryID, CategoryName 
+                         FROM SellerCategories 
+                         GROUP BY CategoryName 
+                         ORDER BY CategoryName ASC";
+
             SqlDataAdapter sda = new SqlDataAdapter(query, conn);
             DataTable dt = new DataTable();
             sda.Fill(dt);
+
+            // ❌ DEBUG CODE HATAO (ye wali loop)
+            // foreach (DataRow row in dt.Rows) { Response.Write(...) }
+
             rptCategories.DataSource = dt;
             rptCategories.DataBind();
         }
     }
+
+
 
     private void BindTrendingScroll()
     {
@@ -219,17 +229,18 @@ public partial class bakery_index : System.Web.UI.Page
     {
         using (SqlConnection conn = new SqlConnection(connStr))
         {
-            // 🔥 UPDATE: Rating calculation ko DECIMAL(2,1) kar diya hai taaki strictly 1.0 se 5.0 aaye
-            string query = @"SELECT TOP 10 p.ProductID, p.ProductName, p.Price, p.ProductImage, p.IsVeg, 
-                         p.Quantity, c.CategoryName, 
-                         ISNULL(sd.ShopName,'BakeLab') ShopName,
-                         ISNULL((SELECT CAST(AVG(CAST(Rating AS FLOAT)) AS DECIMAL(2,1)) FROM ProductReviews WHERE ProductID = p.ProductID), 0.0) as AvgRating
-                         FROM SellerProducts p 
-                         INNER JOIN Sellers s ON p.SellerID = s.SellerID
-                         INNER JOIN SellerCategories c ON p.CategoryID = c.CategoryID
-                         LEFT JOIN SellerDetails sd ON s.SellerID = sd.SellerID
-                         WHERE s.IsApproved = 1 AND p.Quantity > 0";
+            // 🔥 NAYA CODE: TOP 10 hata diya gaya hai. Ab saare approved products aayenge.
+            string query = @"SELECT p.ProductID, p.ProductName, p.Price, p.ProductImage, p.IsVeg, 
+                             p.Quantity, c.CategoryName, 
+                             ISNULL(sd.ShopName,'BakeLab') ShopName,
+                             ISNULL((SELECT CAST(AVG(CAST(Rating AS FLOAT)) AS DECIMAL(2,1)) FROM ProductReviews WHERE ProductID = p.ProductID), 0.0) as AvgRating
+                             FROM SellerProducts p 
+                             INNER JOIN Sellers s ON p.SellerID = s.SellerID
+                             INNER JOIN SellerCategories c ON p.CategoryID = c.CategoryID
+                             LEFT JOIN SellerDetails sd ON s.SellerID = sd.SellerID
+                             WHERE s.IsApproved = 1 AND p.Quantity > 0";
 
+            // 🎯 Agar user ne kisi Category (jaise Cookies/Pastries) par click kiya hai:
             if (!string.IsNullOrEmpty(catId))
             {
                 query += " AND p.CategoryID = @catid";
@@ -237,14 +248,19 @@ public partial class bakery_index : System.Web.UI.Page
             }
             else
             {
-                litGridTitle.Text = "Top Rated Collections";
+                // Agar bina click kiye Home page par aaya hai:
+                litGridTitle.Text = "All Available Collections";
             }
 
-            // Sabse best rated cake pehle aayega
+            // Sabse zyada rating aur naye products pehle dikhane ke liye
             query += " ORDER BY AvgRating DESC, p.CreatedAt DESC";
 
             SqlCommand cmd = new SqlCommand(query, conn);
-            if (!string.IsNullOrEmpty(catId)) cmd.Parameters.AddWithValue("@catid", catId);
+
+            if (!string.IsNullOrEmpty(catId))
+            {
+                cmd.Parameters.AddWithValue("@catid", catId);
+            }
 
             SqlDataAdapter sda = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();

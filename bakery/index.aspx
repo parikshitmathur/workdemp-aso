@@ -164,6 +164,7 @@
                     </div>
 
   <%-- 🔥 NEW DYNAMIC RATING BADGE (Top Right Fixed) --%>
+
 <div class="rating-badge" style="position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.95); color: #333; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: max-content; height: max-content; line-height: 1;">
     <i class="fas fa-star text-warning" style="font-size: 11px;"></i>
     <span><%# Convert.ToDecimal(Eval("AvgRating")).ToString("0.0") %></span>
